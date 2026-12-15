@@ -1,8 +1,21 @@
-# Portfolio foundation pack
+# Aman Portfolio
 
-This pack contains the initial instructions and planning documents for the portfolio.
+Phase 1 provides a deliberately blank React route at `/`. No Cloudflare account, secrets or database are needed for local development.
 
-## Files
+## Local development
+
+Use Node.js 24 (see `.node-version`) and npm. From the repository root run `npm ci`, then `npm run dev`. Open the local URL printed by Vite. The empty main element is intentional.
+
+Run `npm run check` for ESLint, Vitest, strict TypeScript checking and a production build. Run `npm run preview` to serve the resulting `dist/` locally.
+
+## Cloudflare Pages settings for future deployment
+
+After deployment approval, connect this GitHub repository through Pages Git integration. Use the repository root, production branch `main`, build command `npm run check` and output directory `dist`. Use the Node version in `.node-version`. Review preview branch settings before enabling builds. No Wrangler configuration or resource bindings are needed for this static foundation.
+
+Keep local variables in ignored `.env.local` or `.dev.vars` files. Never put secrets in client code or `VITE_` variables. Future server credentials belong in Cloudflare secrets.
+
+## Project references
+
 - `AGENTS.md` — permanent instructions Codex should follow.
 - `docs/ARCHITECTURE.md` — technical architecture and free-tier guardrails.
 - `docs/DESIGN_SPEC.md` — visual and interaction requirements.
@@ -17,11 +30,4 @@ This pack contains the initial instructions and planning documents for the portf
 - Credentials must be Cloudflare secrets. Never use a date of birth or phone number as the password.
 - Keep services within free-tier allowances; do not enable paid billing.
 
-## How to use
-1. Create a GitHub repository.
-2. Copy `AGENTS.md` into the repository root.
-3. Copy the `docs` folder into the repository root.
-4. Open the repository in Codex.
-5. Ask Codex to read these files and perform Phase 0 only: inspect the repository and report its environment. Do not ask it to build the whole site yet.
-
-GitHub is the source-control platform. Cloudflare Pages + Pages Functions is the recommended host/runtime because this password-protected app needs server-side login handling; GitHub Pages documentation cautions against sensitive transactions such as password submission.
+R2 is deferred. Phase 4 will evaluate size-limited D1 file storage or another option without billing exposure before implementing uploads. The architecture document describes the original proposal.
