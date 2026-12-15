@@ -3,15 +3,25 @@ import { createRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router'
 import { App } from './App'
 import './index.css'
+import './pages.css'
+import { loadPublication } from './publication'
 
 const root = document.getElementById('root')
 if (!root) throw new Error('Missing application root')
 
-createRoot(root).render(
-  <StrictMode>
-    <BrowserRouter>
-      <App />
-    </BrowserRouter>
-  </StrictMode>,
-)
-import './pages.css'
+async function start(element: HTMLElement) {
+  try {
+    if (location.protocol !== 'file:') await loadPublication()
+  } catch {
+    element.textContent = 'Portfolio unavailable. Please reload to try again.'
+    return
+  }
+  createRoot(element).render(
+    <StrictMode>
+      <BrowserRouter>
+        <App />
+      </BrowserRouter>
+    </StrictMode>,
+  )
+}
+void start(root)

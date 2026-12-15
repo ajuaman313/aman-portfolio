@@ -1,17 +1,19 @@
 import { Link } from 'react-router'
 import { Icon } from './Icon'
-import { certifications, projects, proficiency, skills, socials, type Project } from './content'
+import type { Project } from './content'
+import { publication } from './publication'
 import type { Section } from './navigation'
 
 export function Tags({ items }: { items: string[] }) {
   return <ul className="tags">{items.map(item => <li key={item}>{item}</li>)}</ul>
 }
 
-export function Shortcut({ name }: { name: keyof typeof socials | 'Resume' }) {
+export function Shortcut({ name }: { name: keyof typeof publication.socials | 'Resume' }) {
+  const { socials, resume, sample } = publication
   const content = <><Icon name={name} /><span>{name}</span></>
-  if (name === 'Resume') return <a href="/sample-resume.pdf" download="Aman-sample-resume.pdf"
-    aria-label="Download sample resume" title="Download sample resume">{content}</a>
-  const label = name === 'GitHub' ? 'GitHub profile' : name + ' homepage (placeholder)'
+  if (name === 'Resume') return !resume ? null : <a href={resume} download={sample ? "Aman-sample-resume.pdf" : "resume.pdf"}
+    aria-label={sample ? 'Download sample resume' : 'Download resume'} title={sample ? 'Download sample resume' : 'Download resume'}>{content}</a>
+  const label = name === 'GitHub' || !sample ? name + ' profile' : name + ' homepage (placeholder)'
   return <a href={socials[name]} target="_blank" rel="noopener noreferrer" title={label} aria-label={label}>{content}</a>
 }
 
@@ -23,6 +25,7 @@ function ProjectCard({ project }: { project: Project }) {
 }
 
 export function Highlights() {
+  const { projects, skills } = publication
   return <div className="highlights">
     <section className="card"><h2>Featured projects</h2>
       {projects.filter(item => item.featured).slice(0, 2).map(item =>
@@ -35,29 +38,31 @@ export function Highlights() {
 }
 
 function About() {
+  const { profile, education, certifications, portrait } = publication
   return <>
     <div className="bio">
-      <div><p>I’m Aman. I like following a signal from a sensor, through a circuit and into software. I use small prototypes to explore how these parts work together.</p>
-        <h2>Current focus</h2><p>Low-power sensing, firmware testing and designing compact circuit boards.</p>
+      <div><p>{profile.biography}</p>
+        <h2>Current focus</h2><p>{profile.focus}</p>
         <Shortcut name="Resume" />
       </div>
-      <div className="portrait"><Icon name="Profile" />Profile photo placeholder</div>
+      {portrait ? <img src={portrait} alt={profile.name} style={{ width: '100%' }} /> : <div className="portrait"><Icon name="Profile" />Profile photo placeholder</div>}
     </div>
     <h2>Education</h2>
     <div className="timeline">
-      <article><small>2022 – 2026</small><h3>Electronics and Communication Engineering</h3>Example Institute of Technology</article>
-      <article><small>2020 – 2022</small><h3>Science and Mathematics</h3>Example Secondary School</article>
+      {education.map(row => <article key={row.dates + row.title}><small>{row.dates}</small>
+        <h3>{row.title}</h3>{row.institution}</article>)}
     </div>
     <h2>Certifications</h2><Tags items={certifications} />
-    <p className="copyright">© {new Date().getFullYear()} Aman</p>
+    <p className="copyright">© {new Date().getFullYear()} {profile.name}</p>
   </>
 }
 
 export function PublicPage({ section, slug }: { section: Exclude<Section, 'Home'>, slug?: string }) {
-  if (section === 'Achievements') return null
+  const { projects, skills, proficiency, socials, experience, achievements, profile, sample } = publication
+  if (section === 'Achievements' && !achievements.length) return null
   const project = projects.find(item => item.slug === slug)
   return <div className="content">
-    <small>Sample content</small>
+    {sample && <small>Sample content</small>}
     <h1>{slug ? project?.title ?? 'Project unavailable' : section}</h1>
     {section === 'Projects' && (slug ? <>
       {project && <article className="detail">
@@ -76,15 +81,15 @@ export function PublicPage({ section, slug }: { section: Exclude<Section, 'Home'
     </>}
     {section === 'About' && <About />}
     {section === 'Experience' && <div className="timeline">
-      <article><small>June – August 2025</small><h2>Embedded systems intern</h2>
-        <strong>Sample Electronics Lab</strong><p>Prototyped a wireless sensor board and wrote firmware to log readings during bench tests.</p></article>
-      <article><small>January – May 2025</small><h2>Student project team member</h2>
-        <strong>Example Engineering Club</strong><p>Designed a light sensor circuit and documented the calibration procedure for other students.</p></article>
+      {experience.map(row => <article key={row.dates + row.role}><small>{row.dates}</small>
+        <h2>{row.role}</h2><strong>{row.organisation}</strong><p>{row.description}</p></article>)}
     </div>}
+    {section === 'Achievements' && achievements.map(row => <article key={row.title}>
+      <small>{row.date}</small><h2>{row.title}</h2><p>{row.description}</p></article>)}
     {section === 'Contact' && <>
       <p>Interested in embedded systems or a project collaboration?</p>
-      <a href="mailto:aman@example.com"><Icon name="Mail" />aman@example.com</a>
-      <p>The email is a placeholder. LinkedIn and Instagram open their homepages.</p>
+      <a href={'mailto:' + profile.email}><Icon name="Mail" />{profile.email}</a>
+      {sample && <p>The email is a placeholder. LinkedIn and Instagram open their homepages.</p>}
       <div className="contacts"><Shortcut name="GitHub" /><Shortcut name="LinkedIn" /><Shortcut name="Instagram" /></div>
     </>}
   </div>

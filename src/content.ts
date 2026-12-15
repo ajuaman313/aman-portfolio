@@ -36,3 +36,27 @@ export const socials = {
   LinkedIn: 'https://www.linkedin.com/',
   Instagram: 'https://www.instagram.com/',
 }
+
+export const sample = {
+  skills, proficiency, certifications, projects, socials,
+  sample: true,
+  profile: {
+    name: 'Aman', title: 'Electronics and Communication Engineer',
+    interests: ['Embedded Systems', 'IoT & Hardware', 'Firmware'],
+    introduction: 'I build circuits and write firmware, exploring how sensors and software can bring everyday objects to life.',
+    biography: 'I’m Aman. I like following a signal from a sensor, through a circuit and into software. I use small prototypes to explore how these parts work together.',
+    focus: 'Low-power sensing, firmware testing and designing compact circuit boards.',
+    availability: 'Availability not set', email: 'aman@example.com',
+  },
+  education: [
+    { dates: '2022 – 2026', title: 'Electronics and Communication Engineering', institution: 'Example Institute of Technology' },
+    { dates: '2020 – 2022', title: 'Science and Mathematics', institution: 'Example Secondary School' },
+  ],
+  experience: [
+    { dates: 'June – August 2025', role: 'Embedded systems intern', organisation: 'Sample Electronics Lab', description: 'Prototyped a wireless sensor board and wrote firmware to log readings during bench tests.' },
+    { dates: 'January – May 2025', role: 'Student project team member', organisation: 'Example Engineering Club', description: 'Designed a light sensor circuit and documented the calibration procedure for other students.' },
+  ],
+  achievements: [] as { title: string, description: string, date: string }[],
+}
+
+export type Portfolio = typeof sample

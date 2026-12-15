@@ -24,10 +24,11 @@ export function close(tabs: Tabs, item: Section): Tabs {
   }
 }
 
-import { projects, skills, proficiency, certifications } from './content'
+import { publication } from './publication'
 
 type Result = { label: string, section: Section, slug?: string }
 export function searchPortfolio(query: string): Result[] {
+  const { projects, skills, proficiency, certifications } = publication
   const term = query.trim().toLowerCase()
   const results: Result[] = searchSections(term).map(section => ({ section, label: section }))
   if (!term) return results

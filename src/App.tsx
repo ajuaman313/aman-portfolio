@@ -6,7 +6,7 @@ import { Artwork, Cursor } from './Details'
 import { Search } from './Search'
 
 import { Highlights, PublicPage, Shortcut, Tags } from './Pages'
-import { projects } from './content'
+import { publication } from './publication'
 
 function Sidebar({ current, select, toggle, expanded, mobile }: {
   current: Section, select: (item: Section) => void, toggle: () => void, expanded: boolean, mobile?: boolean
@@ -28,17 +28,17 @@ function Welcome({ select }: { select: (item: Section) => void }) {
   return <div className="welcome">
     <div className="intro">
       <p className="hello">// Hello, welcome to my portfolio</p>
-      <h1>Aman</h1>
-      <p className="role">Electronics and Communication Engineer</p>
-      <Tags items={['Embedded Systems', 'IoT & Hardware', 'Firmware']} />
-      <p className="summary">I build circuits and write firmware, exploring how sensors and software can bring everyday objects to life.</p>
+      <h1>{publication.profile.name}</h1>
+      <p className="role">{publication.profile.title}</p>
+      <Tags items={publication.profile.interests} />
+      <p className="summary">{publication.profile.introduction}</p>
       <div className="actions">
         <button onClick={() => select('Projects')}><Icon name="Projects" />View Projects</button>
         <button onClick={() => select('About')}><Icon name="Profile" />About Me</button>
         <button onClick={() => select('Contact')}><Icon name="Mail" />Contact</button>
       </div>
     </div>
-    <small className="sample">Sample content</small>
+    {publication.sample && <small className="sample">Sample content</small>}
     <Highlights />
   </div>
 }
@@ -74,7 +74,7 @@ export function App() {
   }
 
   useEffect(() => {
-    document.title = (projects.find(item => item.slug === slug)?.title ?? current) + ' · Aman Portfolio'
+    document.title = (publication.projects.find(item => item.slug === slug)?.title ?? current) + ' · ' + publication.profile.name + ' Portfolio'
     if (workspace.current) workspace.current.scrollTop = offsets.current[pathname] ?? 0
     workspace.current?.focus({ preventScroll: true })
     const wide = matchMedia('(min-width: 1024px)')
@@ -144,7 +144,7 @@ export function App() {
         </div>
       </div>
     </main>
-    <footer><span>Currently on {current}</span><span>{context}</span><span>Availability not set</span></footer>
+    <footer><span>Currently on {current}</span><span>{context}</span><span>{publication.profile.availability}</span></footer>
     <Cursor />
   </div>
 }
