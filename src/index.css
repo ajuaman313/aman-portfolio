@@ -1,1 +1,182 @@
-/* Native CSS entry point. The design system starts in Phase 2. */
+@font-face { font-family: Inter; src: url(/fonts/inter-latin-wght-normal.woff2); font-weight: 100 900; font-display: swap }
+@font-face { font-family: Syne; src: url(/fonts/syne-latin-wght-normal.woff2); font-weight: 400 800; font-display: swap }
+@font-face { font-family: Plex; src: url(/fonts/ibm-plex-mono-latin-400-normal.woff2); font-display: swap }
+@font-face { font-family: Plex; src: url(/fonts/ibm-plex-mono-latin-500-normal.woff2); font-weight: 500; font-display: swap }
+
+:root {
+  color-scheme: dark;
+  font: 14px Inter, sans-serif;
+  --shell: #1b1b1b;
+  --panel: #262626;
+  --line: #383838;
+  --hover: #303030;
+  --accent: #330072;
+  --muted: #a5a5a5;
+  --text: #e3e3e3;
+  color: var(--text);
+  background: #202020;
+  scrollbar-color: #666 #202020;
+  scrollbar-width: thin;
+}
+* { box-sizing: border-box }
+body, p, h1 { margin: 0 }
+button, input { font: inherit; color: inherit; background: transparent; border: 0; border-radius: 4px }
+button, [role=option] {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px;
+  cursor: pointer;
+  transition: background-color 140ms, color 140ms, border-color 140ms;
+}
+button:disabled { color: #999; cursor: default }
+button:enabled:hover, [aria-selected=true] { background: var(--hover); color: white }
+button:enabled:active { filter: brightness(.85) }
+:focus-visible { outline: 2px solid #d8d8d8; outline-offset: -2px }
+main:focus { outline: none }
+button svg, a svg, .search svg { width: 17px; height: 17px; flex: none }
+.shell {
+  display: grid;
+  height: 100dvh;
+  grid-template: auto minmax(0,1fr) auto / auto minmax(0,1fr);
+}
+header, footer { grid-column: 1/-1; background: var(--shell) }
+.top, .tabs, .tab, .quick, footer, .sidehead, .actions { display: flex; align-items: center }
+.top { height: 48px; padding: 0 14px 0 8px; gap: 6px }
+.drawer-toggle { display: none }
+.tabs { flex: 1; min-width: 0; gap: 4px }
+.tab { width: 178px; min-width: 0; color: #b5b5b5; border-radius: 5px }
+.tab:not(.active) { border-right: 1px solid var(--line) }
+.tab.active { background: #303030; color: #f5f5f5; font-weight: 500 }
+.tab.active button:first-child svg { filter: drop-shadow(0 1px 2px var(--accent)); color: #cfbfdf }
+.tab button:first-child { flex: 1; min-width: 0 }
+.tab:only-child.active button:last-child:disabled { visibility: hidden }
+.tab span { overflow: hidden; text-overflow: ellipsis }
+.tab button:last-child { padding: 5px; margin-right: 4px; color: #bbb }
+.tab button:last-child svg { width: 14px }
+.tab button:hover { background: #414141 }
+.search { position: relative; width: clamp(260px, 41vw, 680px); color: #bbb; z-index: 2 }
+.search > svg { position: absolute; left: 11px; top: 8px; pointer-events: none }
+input { width: 100%; background: var(--panel); border: 1px solid var(--line); padding: 0 12px 0 37px; height: 33px; font-size: 13px; color: white }
+input::placeholder { color: var(--muted) }
+#matches {
+  position: absolute;
+  inset: calc(100% + 5px) 0 auto;
+  max-height: 60dvh;
+  overflow: auto;
+  background: #242424;
+  border: 1px solid #484848;
+  border-radius: 6px;
+  padding: 5px;
+  box-shadow: 0 8px 24px #0006;
+}
+#matches > div { padding: 11px; border-radius: 4px }
+.quick { background: #242424; border-block: 1px solid var(--line); height: 44px; padding: 0 14px; gap: 10px; font-size: 13px }
+.quick button:last-child { margin-left: auto; background: #333; border-radius: 50% }
+.quick button:last-child span { display: none }
+
+aside { width: clamp(208px,16vw,224px); transition: width 200ms; overflow: auto; background: #1e1e1e; border-right: 1px solid var(--line) }
+.sidebar { padding: 0 7px }
+.sidehead { height: 64px; justify-content: space-between; border-bottom: 1px solid var(--line); padding: 0 4px 0 9px; margin-bottom: 8px; font-weight: 500 }
+small { display: block; color: var(--muted); font: 11px Plex, monospace; text-transform: uppercase; letter-spacing: .08em; margin-bottom: 3px }
+.sidebar > :is(button,a) { position: relative; width: 100%; height: 38px; padding-left: 12px; gap: 12px; margin-bottom: 2px }
+.sidebar [aria-current] { background: #303030; color: white; font-weight: 500 }
+.sidebar [aria-current]::before {
+  content: ''; position: absolute; left: 1px; width: 3px; height: 19px; border-radius: 2px;
+  background: var(--accent); border-left: 2px solid #c0adcf;
+}
+.collapsed aside { width: 56px }
+.collapsed aside :is(span,.sidehead div) { display: none }
+.collapsed aside .sidehead { justify-content: center; padding: 0 }
+footer { height: 24px; border-top: 1px solid var(--line); padding: 0 16px; color: #b5b5b5; font-size: 11px; gap: 24px }
+footer span:last-child { margin-left: auto }
+footer span:last-child::before { content: ''; display: inline-block; background: #999; width: 7px; height: 7px; border-radius: 50%; margin-right: 7px }
+
+main { overflow: auto; min-width: 0 }
+.page { max-width: 1440px; margin: auto; padding: clamp(28px,3vw,40px) clamp(32px,3.3vw,48px); animation: enter 185ms ease-out }
+h1 { font: 800 clamp(40px,4vw,56px)/1.12 Syne, sans-serif; letter-spacing: -.035em; overflow-wrap: anywhere; color: #f0f0f0 }
+.card { margin-top: 32px; border: 1px solid var(--line); background: var(--panel); border-radius: 7px; padding: 24px; color: #b5b5b5 }
+.scene { position: relative; isolation: isolate; min-height: 100% }
+.intro { position: relative; width: fit-content; max-width: 100% }
+.hello { font: 500 14px Plex, monospace; color: #beb3ca }
+.intro h1 { font-size: clamp(64px,5.8vw,88px); line-height: 1; color: #f5f5f5; margin: 16px 0 12px; letter-spacing: -.045em }
+.role { font: clamp(18px,1.6vw,24px)/1.45 Plex, monospace; color: #c5c5c5 }
+.actions { margin-top: 36px; gap: 12px; flex-wrap: wrap }
+.actions button { min-height: 38px; padding: 0 16px; border: 1px solid #747474; font-size: 13px; font-weight: 500; background: #242424 }
+.actions button:hover { border-color: #aaa; background: #303030 }
+.actions button:first-child { background: #ededed; border-color: transparent; color: #171717 }
+.actions button:first-child:hover { background: white }
+/* Let the artwork reach the workspace edges while preserving the content inset. */
+.page:has(.welcome) { max-width: none; min-height: 100%; padding: 0; display: grid }
+.welcome { padding: calc(clamp(28px,3vw,40px) + clamp(12px,5vh,64px)) clamp(32px,3.3vw,48px) 32px }
+.art { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: -1; color: #f5f5f5 }
+.art svg { position: absolute; transform: translate(-50%, -50%) var(--offset, translate(0,0)); transition: transform 230ms ease-out, opacity 180ms ease-out }
+.art > :last-child { display: none }
+@keyframes enter { from { opacity: .18 } }
+
+.cursor { display: none }
+@media (hover: hover) and (pointer: fine) and (min-width: 768px) {
+  .custom, .custom :is(button:enabled,a,[role=option]) { cursor: none }
+  .cursor:not([hidden]) { display: block; position: fixed; top: 0; left: 0; pointer-events: none; z-index: 9; mix-blend-mode: difference }
+  .cursor::before, .cursor::after { content: ''; position: absolute; border-radius: 50%; transform: translate(-50%,-50%) }
+  .cursor::before { width: 4px; height: 4px; background: white }
+  .cursor::after { width: 28px; height: 28px; border: 1px solid #fffa; transition: transform 120ms }
+  .cursor.small::after { transform: translate(-50%,-50%) scale(.65) }
+}
+@media (max-width: 1180px) { .search { width: 29vw } }
+@media (max-width: 1023px) {
+  aside { display: none }
+  main { grid-column: 1/-1 }
+  .drawer-toggle { display: flex }
+  dialog { margin: 0; border: none; padding: 0; width: min(300px,85vw); max-height: 100%; height: 100%; background: #1e1e1e; color: var(--text) }
+  dialog::backdrop { background: #0009 }
+  @media (prefers-reduced-motion: no-preference) {
+    dialog, dialog::backdrop {
+      transition: transform 200ms ease-out, opacity 200ms ease-out,
+        display 200ms allow-discrete, overlay 200ms allow-discrete;
+    }
+    dialog:not([open]) { transform: translateX(-100%) }
+    dialog:not([open])::backdrop { opacity: 0 }
+    @starting-style {
+      dialog[open] { transform: translateX(-100%) }
+      dialog[open]::backdrop { opacity: 0 }
+    }
+  }
+  .sidebar button { min-height: 44px }
+  .sidebar { min-height: 100% }
+  .sidebar .sidehead button { min-width: 44px; justify-content: center }
+}
+@media (min-width: 768px) and (max-width: 920px) {
+  .tab button:first-child svg { display: none }
+
+  .tab button:first-child { padding-inline: 4px; font-size: 12px }
+}
+@media (max-width: 767px), (pointer: coarse) {
+  footer { display: none }
+  .tabs, .reload { display: none }
+  .search { flex: 1 }
+  .top { height: 54px }
+  .top > button, .quick :is(button,a) { min-width: 44px; min-height: 44px; justify-content: center }
+  .quick { justify-content: space-between; height: 48px; gap: 0; padding: 0 8px }
+  .quick button:last-child { margin: 0; background: transparent }
+  .quick span { display: none }
+  .actions button { min-height: 44px; padding: 0 12px }
+}
+@media (max-width: 767px) {
+  .page { padding: 22px 20px }
+  .welcome { padding: 48px 20px 22px }
+  .art > :first-child { display: none }
+  .art > :last-child { display: block }
+  .intro h1 { font-size: clamp(42px,14vw,62px); margin-top: 24px }
+  .hello { font-size: 12px; padding-right: 34px }
+  .role { font-size: 17px; max-width: 360px }
+  .actions { gap: 8px; margin-top: 26px }
+  .actions button { padding: 0 9px; gap: 6px }
+  h1 { font-size: clamp(26px,7.5vw,40px) }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::after { animation: none !important; transition: none !important }
+}
+
+:is(button, a, input, [role=option]) { -webkit-tap-highlight-color: transparent }
+a:active { opacity: .8 }

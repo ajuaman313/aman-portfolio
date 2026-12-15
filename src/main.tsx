@@ -14,3 +14,4 @@ createRoot(root).render(
     </BrowserRouter>
   </StrictMode>,
 )
+import './pages.css'

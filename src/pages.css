@@ -1,0 +1,75 @@
+a { color: inherit; text-decoration: none; display: inline-flex; gap: 9px; align-items: center; border-radius: 4px }
+.quick a, .sidebar a { padding: 8px }
+.quick a:hover, .sidebar a:hover { background: var(--hover) }
+.welcome { padding-top: clamp(26px, 5vh, 58px); padding-bottom: 24px }
+.intro h1 { margin: 10px 0 6px }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0; list-style: none }
+.tags li { background: #2b2b2b; border: 1px solid #434343; padding: 5px 10px; border-radius: 4px; color: #ddd; font-size: 13px }
+.intro .tags { margin: 12px 0 16px }
+.intro li { font-size: 12px }
+.summary { max-width: 520px; font-size: 16px; line-height: 1.55 }
+.actions { margin-top: 20px }
+.sample { margin: 24px 0 8px; color: #bbb }
+.highlights, .projects, .meters { display: grid; gap: 16px; grid-template-columns: 1.4fr 1fr }
+.highlights .card, .project { margin: 0; padding: 18px; min-width: 0 }
+.highlights .card { background: #262626e8 }
+.highlights h2 { font: 500 13px Plex, monospace; text-transform: uppercase; letter-spacing: .1em; color: #cfc4dc; margin: 0 0 12px }
+.highlights a { display: flex; justify-content: space-between; padding: 8px 0; color: #eee }
+.highlights a + a { border-top: 1px solid #414141 }
+.highlights span, .meters span { font: 12px Plex, monospace; color: #bbb }
+.motion { position: absolute; right: 14px; top: 12px; z-index: 1; color: #bbb }
+@keyframes drift { from { translate: 0 -7px } to { translate: 3px 7px } }
+@media (prefers-reduced-motion: no-preference) {
+  .art svg { animation: drift 9s ease-in-out infinite alternate }
+  .art svg:nth-child(even) { animation-duration: 12s; animation-delay: -9s }
+  .art svg:nth-child(3n) { animation-duration: 7s; animation-delay: -5s }
+  .paused .art svg { animation-play-state: paused }
+}
+@media (prefers-reduced-motion: reduce) { .motion { display: none } }
+
+.content { max-width: 1160px; font-size: 16px; color: #ccc; line-height: 1.6 }
+.content h1 { margin: 10px 0 32px }
+.content h2, .content h3, .highlights strong { font-weight: 600; color: #eee }
+.content h2 { margin: 30px 0 12px; font-size: 21px }
+.content h3 { margin: 0 }
+.content p { max-width: 65ch; margin: 14px 0 }
+.content a:not(.project) { min-height: 44px; color: #eee; text-decoration: underline; text-underline-offset: 5px }
+.content a:not(.project):hover, .highlights a:hover strong { color: white; text-decoration: underline }
+.content small { font-size: 12px; color: #c6bad3 }
+.projects { grid-template-columns: repeat(auto-fit,minmax(min(290px,100%),1fr)) }
+.project { display: flex; align-items: flex-start; flex-direction: column; transition: background-color 150ms, border-color 150ms }
+.project:hover { background: #2c2c2c; border-color: #666 }
+.project h2, .timeline h2 { margin: 4px 0 }
+.project p { margin: 0 0 12px; color: #ccc }
+.project .tags { margin-top: auto }
+.detail { margin-bottom: 24px }
+.meters { grid-template-columns: 1fr 1fr; gap: 24px 48px }
+.meters span { float: right; line-height: 26px }
+progress { width: 100%; height: 4px; display: block; margin-top: 10px; border: none; background: #414141; accent-color: #d6cfe0 }
+progress::-webkit-progress-bar { background: #414141 }
+progress::-webkit-progress-value { background: #d6cfe0 }
+.bio { display: grid; grid-template-columns: 1fr 210px; gap: 32px; max-width: 900px }
+.bio p:first-child { margin-top: 0 }
+.portrait { display: grid; justify-items: center; align-content: center; gap: 12px; border: 1px dashed #666; color: #bbb; font-size: 13px; min-height: 180px }
+.portrait svg { width: 48px; height: 48px }
+.timeline { border-left: 1px solid #606060; margin-left: 6px }
+.timeline article { position: relative; padding: 0 0 22px 24px }
+.timeline article::before { content: ''; position: absolute; left: -6px; top: 6px; width: 7px; height: 7px; background: var(--accent); border: 2px solid #c6bad3; border-radius: 50% }
+.contacts { display: flex; gap: 18px; flex-wrap: wrap }
+@media (max-width: 767px) {
+  .highlights, .projects, .meters, .bio { grid-template-columns: minmax(0,1fr) }
+  .welcome { padding-top: 44px }
+  .motion { top: 0; right: 4px; width: 44px; height: 44px; justify-content: center }
+  .highlights a { flex-wrap: wrap; min-height: 44px }
+  .summary { font-size: 15px }
+  .sidebar a { min-height: 44px }
+  .intro .tags { gap: 5px }
+  .intro li { padding: 4px 6px; font-size: 11px }
+}
+.highlights strong svg, .project h2 svg { width: 14px; height: 14px; vertical-align: middle }
+@media (max-width: 767px) {
+  .actions { margin-top: 16px }
+  .sample { margin-top: 16px }
+  .highlights .card { padding: 14px }
+}
+.content .copyright { margin-top: 36px; font-size: 12px; color: var(--muted) }

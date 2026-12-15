@@ -1,10 +1,10 @@
 # Aman Portfolio
 
-Phase 1 provides a deliberately blank React route at `/`. No Cloudflare account, secrets or database are needed for local development.
+Phase 3 provides the public portfolio with sample content in `src/content.ts` and `src/Pages.tsx`. Replace sample links, text and `public/sample-resume.pdf` before publishing. No Cloudflare account, secrets or database are needed for local development.
 
 ## Local development
 
-Use Node.js 24 (see `.node-version`) and npm. From the repository root run `npm ci`, then `npm run dev`. Open the local URL printed by Vite. The empty main element is intentional.
+Use Node.js 24 (see `.node-version`) and npm. From the repository root run `npm ci`, then `npm run dev`. Open the local URL printed by Vite. The app self-hosts Syne, Inter and IBM Plex Mono from Fontsource with their licences in `public/fonts/`.
 
 Run `npm run check` for ESLint, Vitest, strict TypeScript checking and a production build. Run `npm run preview` to serve the resulting `dist/` locally.
 
