@@ -6,8 +6,12 @@ export let publication: Portfolio & { portrait: string, resume: string } = { ...
 
 export async function loadPublication() {
   const response = await fetch('/api/content')
+  if (response.status === 404) return 'unpublished'
   // Static Vite previews serve the SPA document for unmapped URLs.
-  if (response.ok && response.headers.get('content-type')?.startsWith('text/html')) return
+  if (response.ok && response.headers.get('content-type')?.startsWith('text/html')) {
+    if (import.meta.env.DEV || ['localhost','127.0.0.1','[::1]'].includes(location.hostname)) return
+    throw new Error('Missing Pages Functions')
+  }
   if (!response.ok) throw new Error('Content unavailable')
   const data = await response.json()
   if (!validPortfolio(data.content)) throw new Error('Invalid content')

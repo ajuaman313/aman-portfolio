@@ -13,7 +13,10 @@ if (!root) throw new Error('Missing application root')
 async function start(element: HTMLElement) {
   const admin = /^\/admin\/?$/.test(location.pathname)
   try {
-    if (!admin && location.protocol !== 'file:') await loadPublication()
+    if (!admin && location.protocol !== 'file:' && await loadPublication() === 'unpublished') {
+      element.textContent = 'Portfolio coming soon.'
+      return
+    }
   } catch {
     element.textContent = 'Portfolio unavailable. Please reload to try again.'
     return
