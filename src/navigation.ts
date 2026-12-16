@@ -37,7 +37,8 @@ export function searchPortfolio(query: string): Result[] {
     if (matches([project.title, ...project.tags, project.summary, project.detail].join(' ')))
       results.push({ section: 'Projects', label: project.title, slug: project.slug })
   }
-  for (const label of [...skills, ...proficiency.map(([name]) => name)]) {
+  const grouped = publication.proficiencyGroups?.flatMap(g => [g.name, ...g.ratings.map(([name]) => name)]) ?? []
+  for (const label of new Set([...skills, ...proficiency.map(([name]) => name), ...grouped])) {
     if (matches(label)) results.push({ section: 'Skills', label })
   }
   for (const label of certifications) {

@@ -1,3 +1,5 @@
+import type { CSSProperties } from 'react'
+import { publication } from './publication'
 import { useEffect, useRef } from 'react'
 
 const symbols = {
@@ -17,6 +19,7 @@ const symbols = {
 // Positions are relative to the Home workspace. Sizes stay independent of its aspect ratio.
 type Mark = [keyof typeof symbols, number, number, number, number]
 const desktop: Mark[] = [
+  ['cross', 50, 56, 12, .14], ['square', 84, 73, 14, .15],
   ['square', 5, 18, 13, .13], ['capacitor', 20, 24, 40, .14], ['transistor', 39, 20, 44, .16],
   ['resistor', 12, 40, 57, .14], ['node', 30, 38, 10, .18], ['cross', 44, 47, 17, .17],
   ['cross', 9, 6, 13, .16], ['trace', 33, 6, 33, .12], ['node', 51, 12, 10, .22],
@@ -29,6 +32,7 @@ const desktop: Mark[] = [
   ['node', 58, 92, 12, .15], ['ground', 93, 89, 40, .18],
 ]
 const mobile: Mark[] = [
+  ['node', 48, 9, 10, .16],
   ['trace', 24, 14, 28, .13], ['capacitor', 85, 18, 36, .17],
   ['square', 13, 26, 12, .13], ['resistor', 59, 29, 49, .14], ['node', 32, 40, 10, .16],
   ['cross', 12, 3, 11, .14], ['diode', 76, 3.5, 38, .18],
@@ -82,7 +86,7 @@ export function Artwork({ home, paused }: { home: boolean, paused: boolean }) {
       enabled.removeEventListener('change', reset)
     }
   }, [paused, home])
-  return <div ref={layer} className="art" aria-hidden="true">
+  return <div ref={layer} className="art" style={{'--float':publication.motion?.intensity ?? 1,'--speed':publication.motion?.speed ?? 1} as CSSProperties} aria-hidden="true">
     {[desktop, mobile].map((marks, group) => (
       <div key={group}>
         {marks.map(([name, x, y, size, opacity]) =>

@@ -1,3 +1,4 @@
+import { Copy, TypeLine } from './Presentation'
 import { useEffect, useRef, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router'
 import { activate, close, pathFor, sections, type Section, type Tabs } from './navigation'
@@ -21,17 +22,19 @@ function Sidebar({ current, select, toggle, expanded, mobile }: {
       <button key={item} aria-label={item} title={item} aria-current={current === item ? 'page' : undefined}
         onClick={() => select(item)}><Icon name={item} /><span>{item}</span></button>)}
     <Shortcut name="Resume" />
+    <div className="sidebar-grid" aria-hidden="true" />
   </nav>
 }
 
-function Welcome({ select }: { select: (item: Section) => void }) {
+function Welcome({ select,paused }: { paused:boolean, select: (item: Section) => void }) {
   return <div className="welcome">
     <div className="intro">
-      <p className="hello">// Hello, welcome to my portfolio</p>
+      <p className={"hello "+(publication.captions?.Home?.color ?? "")}>{publication.captions?.Home?.text ?? publication.greeting ?? '// Hello, welcome to my portfolio'}</p>
       <h1>{publication.profile.name}</h1>
       <p className="role">{publication.profile.title}</p>
+      <TypeLine paused={paused}/>
       <Tags items={publication.profile.interests} />
-      <p className="summary">{publication.profile.introduction}</p>
+      <p className="summary"><Copy text={publication.profile.introduction} marks={publication.introMarks}/></p>
       <div className="actions">
         <button onClick={() => select('Projects')}><Icon name="Projects" />View Projects</button>
         <button onClick={() => select('About')}><Icon name="Profile" />About Me</button>
@@ -100,7 +103,7 @@ export function App() {
   return <div className={collapsed ? 'shell collapsed' : 'shell'}
     onMouseOver={e => setContext(hint(e.target))} onMouseLeave={() => setContext('')}
     onFocus={e => setContext(hint(e.target))} onBlur={() => setContext('')}>
-    <header>
+    <a className="skip" href="#workspace" onClick={e=>{e.preventDefault();workspace.current?.focus()}}>Skip to content</a><header>
       <div className="top">
         <button className="drawer-toggle" aria-label="Open navigation" onClick={() => drawer.current?.showModal()}><Icon name="Menu" /></button>
         <button className="reload" title="Reload section" aria-label="Reload section"
@@ -122,14 +125,14 @@ export function App() {
         <Shortcut name="GitHub" />
         <Shortcut name="LinkedIn" />
         <Shortcut name="Instagram" />
-        <button disabled title="Administrator access unavailable" aria-label="Administrator unavailable"><Icon name="Profile" /></button>
+        <button title="Administrator" aria-label="Administrator" onClick={() => location.assign("/admin")}><Icon name="Profile" /></button>
       </nav>
     </header>
     <aside><Sidebar current={current} select={select} expanded={!collapsed} toggle={() => setCollapsed(!collapsed)} /></aside>
     <dialog ref={drawer} aria-label="Navigation" onClick={e => { if (e.target === drawer.current) drawer.current.close() }}>
       <Sidebar current={current} select={select} expanded mobile toggle={() => drawer.current?.close()} />
     </dialog>
-    <main ref={workspace} tabIndex={-1} aria-label={current}
+    <main id="workspace" ref={workspace} tabIndex={-1} aria-label={current}
       onScroll={e => { offsets.current[pathname] = e.currentTarget.scrollTop }}>
       <div className={paused ? 'scene paused' : 'scene'}>
         <Artwork home={current === 'Home'} paused={paused} />
@@ -139,12 +142,12 @@ export function App() {
           catch { /* The toggle still works without persistent storage. */ }
         }}><Icon name={paused ? 'Play' : 'Pause'} /></button>
         <div className="page" key={pathname + revision}>
-          {current === 'Home' ? <Welcome select={select} /> :
+          {current === 'Home' ? <Welcome paused={paused} select={select} /> :
             <PublicPage section={current} slug={slug} />}
         </div>
       </div>
     </main>
-    <footer><span>Currently on {current}</span><span>{context}</span><span>{publication.profile.availability}</span></footer>
+    <footer><span>Currently on {current}</span><span>{context}</span><span className={publication.profile.availability === 'Available' ? 'available' : undefined}>{publication.profile.availability}</span></footer>
     <Cursor />
   </div>
 }

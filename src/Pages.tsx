@@ -1,11 +1,13 @@
+import { Photo, Copy, Caption } from './Presentation'
+import { focusAreas, homeStats } from './content'
 import { Link } from 'react-router'
 import { Icon } from './Icon'
-import type { Project } from './content'
+import type { Project, NamedLink } from './content'
 import { publication } from './publication'
 import type { Section } from './navigation'
 
-export function Tags({ items }: { items: string[] }) {
-  return <ul className="tags">{items.map(item => <li key={item}>{item}</li>)}</ul>
+export function Tags({ items, links }: { items: string[], links?: string[] }) {
+  return <ul className="tags">{items.map((item,i) => <li key={i}>{links?.[i] ? <a href={links[i]} target="_blank" rel="noopener noreferrer">{item}</a> : item}</li>)}</ul>
 }
 
 export function Shortcut({ name }: { name: keyof typeof publication.socials | 'Resume' }) {
@@ -17,15 +19,23 @@ export function Shortcut({ name }: { name: keyof typeof publication.socials | 'R
   return <a href={socials[name]} target="_blank" rel="noopener noreferrer" title={label} aria-label={label}>{content}</a>
 }
 
+function ExtraLinks({ links }: { links?: NamedLink[] }) {
+  return links?.map(({name,url},i) =>
+    <a key={i} href={url} target="_blank" rel="noopener noreferrer">
+      <Icon name="Link" />{name}<Icon name="Arrow" />
+    </a>)
+}
+
 function ProjectCard({ project }: { project: Project }) {
   return <Link aria-label={'Open ' + project.title} className="card project" to={'/projects/' + project.slug}>
     <small>{project.featured && 'Featured · '}{project.status} · {project.duration}</small>
-    <h2>{project.title} <Icon name="Arrow" /></h2><p>{project.summary}</p><Tags items={project.tags} />
+    <h2>{project.title} <Icon name="Arrow" /></h2><p><Copy text={project.summary} marks={project.summaryMarks}/></p><Tags items={project.tags} />
   </Link>
 }
 
 export function Highlights() {
-  const { projects, skills } = publication
+  const { projects } = publication
+  const stats = homeStats(publication)
   return <div className="highlights">
     <section className="card"><h2>Featured projects</h2>
       {projects.filter(item => item.featured).slice(0, 2).map(item =>
@@ -33,42 +43,51 @@ export function Highlights() {
           <strong>{item.title} <Icon name="Arrow" /></strong><span>{item.tags.join(' · ')}</span>
         </Link>)}
     </section>
-    <section className="card"><h2>Skills overview</h2><Tags items={skills.slice(0, 6)} /></section>
+    {!!stats.length && <dl className="card stats">{stats.map(({label,value},i)=>
+      <div key={i}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>}
   </div>
 }
 
 function About() {
+  const areas=focusAreas(publication)
   const { profile, education, certifications, portrait } = publication
   return <>
     <div className="bio">
-      <div><p>{profile.biography}</p>
-        <h2>Current focus</h2><p>{profile.focus}</p>
+      <div><p><Copy text={profile.biography} marks={publication.bioMarks}/></p>
+        {!!areas.length && <><h2>Current focus</h2>
+          {areas.map((area,i)=><section className="focus-area" key={i}>
+            {area.title && <h3>{area.title}</h3>}
+            <p><Copy text={area.description} marks={area.marks}/></p>
+          </section>)}</>}
         <Shortcut name="Resume" />
       </div>
-      {portrait ? <img src={portrait} alt={profile.name} style={{ width: '100%' }} /> : <div className="portrait"><Icon name="Profile" />Profile photo placeholder</div>}
+      {portrait ? <Photo/> : <div className="portrait"><Icon name="Profile" />Profile photo placeholder</div>}
     </div>
     <h2>Education</h2>
     <div className="timeline">
       {education.map(row => <article key={row.dates + row.title}><small>{row.dates}</small>
-        <h3>{row.title}</h3>{row.institution}</article>)}
+        <h3>{row.title}</h3>{row.institution}{row.description && <p><Copy text={row.description} marks={row.marks}/></p>}</article>)}
     </div>
-    <h2>Certifications</h2><Tags items={certifications} />
-    <p className="copyright">© {new Date().getFullYear()} {profile.name}</p>
+    <h2>Certifications</h2><Tags links={publication.certificateLinks} items={certifications} />
+    <p className="copyright">© {new Date().getFullYear()} {profile.name} <span>All rights reserved.</span></p>
   </>
 }
 
 export function PublicPage({ section, slug }: { section: Exclude<Section, 'Home'>, slug?: string }) {
   const { projects, skills, proficiency, socials, experience, achievements, profile, sample } = publication
-  if (section === 'Achievements' && !achievements.length) return null
+  if (section === 'Achievements' && !achievements.length && !publication.captions?.Achievements?.text) return null
   const project = projects.find(item => item.slug === slug)
   return <div className="content">
-    {sample && <small>Sample content</small>}
+    <Caption name={slug ? 'Project details' : section}/>
     <h1>{slug ? project?.title ?? 'Project unavailable' : section}</h1>
     {section === 'Projects' && (slug ? <>
       {project && <article className="detail">
         <small>{project.status} · {project.duration}</small>
-        <p>{project.summary}</p><Tags items={project.tags} /><p>{project.detail}</p>
-        <a href={socials.GitHub} target="_blank" rel="noopener noreferrer"><Icon name="GitHub" />GitHub profile <Icon name="Arrow" /></a>
+        <p><Copy text={project.summary} marks={project.summaryMarks}/></p><Tags items={project.tags} /><p><Copy text={project.detail} marks={project.detailMarks}/></p>
+        <div className="project-links">
+          <a href={project.github || socials.GitHub} target="_blank" rel="noopener noreferrer"><Icon name="GitHub" />View in GitHub <Icon name="Arrow" /></a>
+          <ExtraLinks links={project.links} />
+        </div>
       </article>}
       <Link to="/projects">All projects</Link>
     </> : <div className="projects">{[...projects].sort((a,b) => Number(b.featured)-Number(a.featured))
@@ -76,21 +95,25 @@ export function PublicPage({ section, slug }: { section: Exclude<Section, 'Home'
     {section === 'Skills' && <>
       <Tags items={skills} />
       <h2>Proficiency</h2>
-      <div className="meters">{proficiency.map(([name, value]) =>
-        <label key={name}>{name}<span>{value}%</span><progress value={value} max="100" /></label>)}</div>
+      <div className="proficiency">{(publication.proficiencyGroups ?? [{name:'',ratings:proficiency}])
+        .map((group,i) => group.ratings.length > 0 && <section key={i}>
+          {group.name && <h3>{group.name}</h3>}
+          <div className="meters">{group.ratings.map(([name, value],j) =>
+            <label key={j}>{name}<span>{value}%</span><span className="track"><progress aria-label={name} value={value} max="100" /></span></label>)}</div>
+        </section>)}</div>
     </>}
     {section === 'About' && <About />}
     {section === 'Experience' && <div className="timeline">
       {experience.map(row => <article key={row.dates + row.role}><small>{row.dates}</small>
-        <h2>{row.role}</h2><strong>{row.organisation}</strong><p>{row.description}</p></article>)}
+        <h2>{row.role}</h2><strong>{row.organisation}</strong><p>{row.description}</p>{row.link && <a href={row.link} target="_blank" rel="noopener noreferrer">Learn more</a>}</article>)}
     </div>}
     {section === 'Achievements' && achievements.map(row => <article key={row.title}>
-      <small>{row.date}</small><h2>{row.title}</h2><p>{row.description}</p></article>)}
+      <small>{row.date}</small><h2>{row.title}</h2><p><Copy text={row.description} marks={row.marks}/></p>{row.link && <a href={row.link} target="_blank" rel="noopener noreferrer">Learn more</a>}</article>)}
     {section === 'Contact' && <>
-      <p>Interested in embedded systems or a project collaboration?</p>
+      <p>{publication.contact ?? 'Interested in embedded systems or a project collaboration?'}</p>
       <a href={'mailto:' + profile.email}><Icon name="Mail" />{profile.email}</a>
       {sample && <p>The email is a placeholder. LinkedIn and Instagram open their homepages.</p>}
-      <div className="contacts"><Shortcut name="GitHub" /><Shortcut name="LinkedIn" /><Shortcut name="Instagram" /></div>
+      <div className="contacts"><Shortcut name="GitHub" /><Shortcut name="LinkedIn" /><Shortcut name="Instagram" /><ExtraLinks links={publication.contactLinks} /></div>
     </>}
   </div>
 }

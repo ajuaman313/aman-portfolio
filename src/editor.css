@@ -1,0 +1,66 @@
+.mobile-only { display: none }
+@media(max-width:1023px) {
+  .desktop-editor { display: none }
+  .admin.mobile-only { display: grid }
+}
+.editor { display: grid; height: 100dvh; grid-template: auto 1fr / 214px 1fr }
+.editor header, .entry-head { display: flex; align-items: center; gap: 14px }
+.editor header { padding: 14px 24px; grid-column: 1/-1; border-bottom: 1px solid var(--line) }
+.editor [role=status] { margin-left: auto; max-width: 40%; color: #cec5da }
+.editor button, .editor nav a { padding: 10px 14px; border: 1px solid #595959 }
+.editor .publish { background: #eee; color: #171717; font-weight: 600 }
+.editor .publish:hover { background: white; color: #171717 }
+.editor .publish:focus-visible { outline-color: #333; outline-offset: -4px }
+.editor nav { background: #1b1b1b; overflow: auto; padding: 16px 10px; border-right: 1px solid var(--line) }
+.editor nav :is(a,button) { width: 100%; border-color: transparent; margin-bottom: 3px }
+.editor nav [aria-current] { background: #303030; border-left: 3px solid #c0adcf }
+.editor nav a { margin-top: 20px; color: #cfc4dc }
+.editor main { padding: 32px 5vw 72px }
+.editor h1 { font-size: 36px; margin: 8px 0 24px }
+.editor fieldset { border: none; padding: 0; margin: 0; max-width: 810px }
+.editor label { display: block; margin-bottom: 18px; color: #ddd }
+.editor :is(input:not([type=checkbox]), textarea, select) {
+  display: block; width: 100%; height: auto; padding: 11px 12px; border: 1px solid #656565;
+  border-radius: 4px; margin-top: 7px; background: #191919; color: #eee; font: inherit; line-height: 1.5
+}
+.editor textarea { resize: vertical }
+.editor input[type=checkbox] { width: 18px; height: 18px; vertical-align: middle; accent-color: #cebddd }
+.entry { padding: 22px; margin-bottom: 16px; border: 1px solid #414141; border-radius: 6px; background: #262626 }
+.entry-head { margin-bottom: 14px }
+.entry-head small { margin-right: auto }
+.entry-head button { padding: 6px 10px; font-size: 12px }
+.entry h2 { margin-top: 0 }
+.entry p { margin: 14px 0 }
+.drop { border: 1px dashed #888; padding: 24px }
+.extra-links { margin: 0 0 18px }
+.extra-links p { margin-bottom: 12px }
+.entry-head small { text-transform: capitalize }
+
+.palette { display: inline-flex; flex-wrap: wrap; gap: 6px; margin: 8px 6px 14px 0 }
+.palette button, .editor .rich button { padding: 7px 10px; font-size: 13px }
+.palette button[aria-pressed=true] { border-color: #cfc4dc; background: #38333e }
+.rich { margin-bottom: 20px }
+.rich label { margin: 0 0 8px }
+.rich p { font: 14px/1.6 Plex, monospace; white-space: pre-wrap; overflow-wrap: anywhere }
+
+.editor fieldset { min-width: 0 }
+.editor fieldset > h2 { margin: 28px 0 14px }
+.editor fieldset > h2:first-child { margin-top: 0 }
+.editor fieldset > p { margin: 0 0 14px }
+.editor fieldset > .add { margin-bottom: 20px }
+.editor .entry > :last-child { margin-bottom: 0 }
+.editor .entry-head { flex-wrap: wrap; gap: 10px }
+.editor .entry { overflow-wrap: anywhere }
+.editor .rich { display: flex; flex-wrap: wrap; align-items: center; gap: 8px }
+.editor .rich :is(label,small,p) { width: 100%; margin: 0 }
+.editor .rich .palette { margin: 0 }
+.editor .crop { padding: 24px; background: #242424; color: #eee; border: 1px solid #646464; border-radius: 8px; max-height: 94dvh }
+.crop::backdrop { background: #000b }
+.crop h2 { margin: 0 0 10px }
+.crop canvas { display: block; margin: 18px auto; width: min(390px,48dvh); cursor: grab; touch-action: none; outline: 2px solid #e7e4df }
+.crop canvas:focus-visible { outline-color: #cfbfdf; outline-offset: 4px }
+.crop canvas:active { cursor: grabbing }
+.editor .crop input[type=range] { padding: 0; accent-color: #cfbfdf }
+.crop > div { display: flex; gap: 10px; justify-content: flex-end }
+.crop button:first-child { margin-right: auto }
+.backup-actions { display: flex; flex-wrap: wrap; gap: 12px }

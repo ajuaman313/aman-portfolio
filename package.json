@@ -6,7 +6,7 @@
     "dev": "vite",
     "typecheck": "tsc --noEmit",
     "lint": "eslint . --max-warnings 0",
-    "test": "vitest run && node --test scripts/check-storage.mjs",
+    "test": "vitest run && node --test scripts/check-storage.mjs scripts/check-auth.mjs scripts/check-editor.mjs",
     "build": "npm run typecheck && vite build",
     "preview": "vite preview",
     "check": "npm run lint && npm test && npm run build",

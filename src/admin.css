@@ -1,0 +1,18 @@
+.admin { min-height: 100dvh; padding: 24px; display: grid; place-items: center }
+.admin .card { margin: 0; width: min(100%, 430px); padding: 32px }
+.admin h1 { margin: 16px 0 28px; font-size: 34px }
+.admin label { display: block; margin-bottom: 18px; color: var(--text) }
+.admin input { display: block; padding: 0 12px; margin-top: 8px; height: 42px; background: var(--shell); border-color: #777 }
+.admin button { padding: 12px 20px; background: #eee; color: #171717; font-weight: 500 }
+.admin button:enabled:hover { background: white; color: #171717 }
+.admin button:focus-visible { outline-color: #171717; outline-offset: -4px }
+.admin p { margin: 16px 0; line-height: 1.6 }
+.admin a { text-decoration: underline; text-underline-offset: 4px }
+.mobile-note { display: none }
+@media (max-width: 1023px) {
+  .admin .login { display: none }
+  .mobile-note { display: block }
+}
+@media(max-width:1023px) {
+  .quick button[aria-label="Administrator"] { display:none }
+}

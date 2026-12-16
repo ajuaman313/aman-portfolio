@@ -1,16 +1,14 @@
 import { assembleAsset, type Part } from '../../src/assets'
 import { validPortfolio } from '../../src/model'
 
-type Database = {
-  prepare(sql: string): {
-    first<T>(): Promise<T | null>
-    bind(slot: string): { all<T>(): Promise<{ results: T[] }> }
-  }
-}
+import { admin, type Environment } from '../../server/auth'
 const headers = { 'X-Content-Type-Options': 'nosniff', 'Cache-Control': 'no-store' }
 
-export async function onRequest({ request, env }: { request: Request, env: { DB: Database } }) {
+export async function onRequest({ request, env }: { request: Request, env: Environment }) {
   const path = new URL(request.url).pathname
+  if (path.startsWith('/api/admin/')) {
+    return admin(request, env).catch(() => Response.json({ authenticated: false }, { status: 503, headers }))
+  }
   if (request.method !== 'GET') {
     return new Response(null, { status: 405, headers: { ...headers, Allow: 'GET' } })
   }

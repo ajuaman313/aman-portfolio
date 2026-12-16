@@ -7,7 +7,7 @@ import { Buffer } from 'node:buffer'
 test('storage rejects unsupported slots, wrong signatures and oversize files', () => {
   const db = new DatabaseSync(':memory:')
   db.exec(readFileSync('migrations/0001_portfolio.sql', 'utf8'))
-  db.exec("INSERT INTO portfolio VALUES ('published','{}'), ('draft','{}')")
+  db.exec("INSERT INTO portfolio(stage,document) VALUES ('published','{}'), ('draft','{}')")
   const insert = db.prepare("INSERT INTO assets VALUES ('published',?,?,?)")
   for (const [slot, mime, signature, limit] of [
     ['portrait','image/png','89504e470d0a1a0a',500000],
@@ -28,7 +28,7 @@ import { assembleAsset, splitAsset, limits } from '../src/assets.ts'
 test('migration preserves legacy files and separates stages', () => {
   const db = new DatabaseSync(':memory:')
   db.exec(readFileSync('migrations/0001_portfolio.sql', 'utf8'))
-  db.exec("INSERT INTO portfolio VALUES ('published','{}'), ('draft','{}')")
+  db.exec("INSERT INTO portfolio(stage,document) VALUES ('published','{}'), ('draft','{}')")
   const legacy = Buffer.alloc(1500000, 32)
   legacy.write('%PDF-')
   db.prepare("INSERT INTO assets VALUES ('published','resume','application/pdf',?)").run(legacy)
@@ -44,7 +44,7 @@ test('chunked storage enforces file limits and rejects incomplete results', asyn
   const db = new DatabaseSync(':memory:')
   db.exec(readFileSync('migrations/0001_portfolio.sql', 'utf8'))
   db.exec(readFileSync('migrations/0002_chunk_assets.sql', 'utf8'))
-  db.exec("INSERT INTO portfolio VALUES ('published','{}')")
+  db.exec("INSERT INTO portfolio(stage,document) VALUES ('published','{}')")
   const insert = db.prepare("INSERT INTO assets VALUES ('published',?,?,?,?,?)")
   for (const [slot, mime, signature] of [
     ['portrait','image/jpeg','ffd8ff'], ['resume','application/pdf','255044462d'],

@@ -1,8 +1,8 @@
-import { sample } from './content'
+import { sample, type Portfolio } from './content'
 import { validPortfolio } from './model'
 
 // Initialize once before mounting React so navigation and search share one snapshot.
-export let publication = { ...sample, resume: '/sample-resume.pdf', portrait: '' }
+export let publication: Portfolio & { portrait: string, resume: string } = { ...sample, resume: '/sample-resume.pdf', portrait: '' }
 
 export async function loadPublication() {
   const response = await fetch('/api/content')
@@ -11,6 +11,10 @@ export async function loadPublication() {
   if (!response.ok) throw new Error('Content unavailable')
   const data = await response.json()
   if (!validPortfolio(data.content)) throw new Error('Invalid content')
+  if (data.content.fonts) {
+    document.documentElement.style.setProperty('--display', data.content.fonts.display)
+    document.documentElement.style.setProperty('--body', data.content.fonts.body)
+  }
   publication = { ...data.content, resume: data.resume ? '/api/resume' : '',
     portrait: data.portrait ? '/api/portrait' : '' }
 }

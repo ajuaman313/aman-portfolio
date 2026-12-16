@@ -30,7 +30,8 @@ export const projects = [
     status: 'Completed', duration: '3 weeks', featured: false,
   },
 ]
-export type Project = typeof projects[number]
+export type NamedLink = { name: string, url: string }
+export type Project = typeof projects[number] & { summaryMarks?: Mark[], detailMarks?: Mark[], github?: string, links?: NamedLink[] }
 export const socials = {
   GitHub: 'https://github.com/ajuaman313',
   LinkedIn: 'https://www.linkedin.com/',
@@ -59,4 +60,42 @@ export const sample = {
   achievements: [] as { title: string, description: string, date: string }[],
 }
 
-export type Portfolio = typeof sample
+export type ProficiencyGroup = { name: string, ratings: typeof proficiency }
+export type Portfolio = Omit<typeof sample, 'education' | 'projects' | 'experience' | 'achievements'> & {
+  education: (typeof sample.education[number] & { description?: string, marks?: Mark[] })[]
+  introMarks?: Mark[]
+  bioMarks?: Mark[]
+  focusMarks?: Mark[]
+  focusAreas?: {title:string,description:string,marks?:Mark[]}[]
+  motion?: { intensity:number, speed:number }
+  messages?: string[]
+  messageColor?: Tone
+  captions?: Partial<Record<string,{text:string,color:Tone}>>
+  stats?: {value:string,label:string}[]
+  projects: Project[]
+  proficiencyGroups?: ProficiencyGroup[]
+  fonts?: { display: 'Syne' | 'Inter', body: 'Inter' | 'system-ui' }
+  greeting?: string
+  contact?: string
+  contactLinks?: NamedLink[]
+  experience: (typeof sample.experience[number] & { link?: string })[]
+  achievements: (typeof sample.achievements[number] & { marks?: Mark[], link?: string })[]
+  certificateLinks?: string[]
+}
+
+export const tones = ['Lavender','Mint','Sky','Sand'] as const
+export type Tone = typeof tones[number]
+export type Mark = { start:number, end:number, color:Tone }
+
+export function homeStats(d:Portfolio) {
+  return d.stats ?? [
+    {value:String(d.projects.length),label:'Projects'},
+    {value:String(d.experience.length),label:'Experience entries'},
+    {value:'∞',label:'Always curious'},
+  ]
+}
+export const homeMessages = (d:Portfolio) => d.messages ?? d.profile.interests.slice(0,6).map(s=>s.slice(0,60))
+
+export function focusAreas(d:Portfolio) {
+  return d.focusAreas ?? (d.profile.focus ? [{title:'', description:d.profile.focus, marks:d.focusMarks}] : [])
+}

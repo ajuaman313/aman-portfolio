@@ -5,7 +5,7 @@
 
 :root {
   color-scheme: dark;
-  font: 14px Inter, sans-serif;
+  font: 14px var(--body, Inter), sans-serif;
   --shell: #1b1b1b;
   --panel: #262626;
   --line: #383838;
@@ -83,18 +83,19 @@ small { display: block; color: var(--muted); font: 11px Plex, monospace; text-tr
 .sidebar [aria-current] { background: #303030; color: white; font-weight: 500 }
 .sidebar [aria-current]::before {
   content: ''; position: absolute; left: 1px; width: 3px; height: 19px; border-radius: 2px;
-  background: var(--accent); border-left: 2px solid #c0adcf;
+  background: #c0adcf;
 }
 .collapsed aside { width: 56px }
 .collapsed aside :is(span,.sidehead div) { display: none }
 .collapsed aside .sidehead { justify-content: center; padding: 0 }
 footer { height: 24px; border-top: 1px solid var(--line); padding: 0 16px; color: #b5b5b5; font-size: 11px; gap: 24px }
-footer span:last-child { margin-left: auto }
+footer span:last-child { margin-left: auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+footer span.available:last-child::before { background: #83dfa4 }
 footer span:last-child::before { content: ''; display: inline-block; background: #999; width: 7px; height: 7px; border-radius: 50%; margin-right: 7px }
 
 main { overflow: auto; min-width: 0 }
 .page { max-width: 1440px; margin: auto; padding: clamp(28px,3vw,40px) clamp(32px,3.3vw,48px); animation: enter 185ms ease-out }
-h1 { font: 800 clamp(40px,4vw,56px)/1.12 Syne, sans-serif; letter-spacing: -.035em; overflow-wrap: anywhere; color: #f0f0f0 }
+h1 { font: 800 clamp(40px,4vw,56px)/1.12 var(--display, Syne), sans-serif; letter-spacing: -.035em; overflow-wrap: anywhere; color: #f0f0f0 }
 .card { margin-top: 32px; border: 1px solid var(--line); background: var(--panel); border-radius: 7px; padding: 24px; color: #b5b5b5 }
 .scene { position: relative; isolation: isolate; min-height: 100% }
 .intro { position: relative; width: fit-content; max-width: 100% }
@@ -180,3 +181,5 @@ h1 { font: 800 clamp(40px,4vw,56px)/1.12 Syne, sans-serif; letter-spacing: -.035
 
 :is(button, a, input, [role=option]) { -webkit-tap-highlight-color: transparent }
 a:active { opacity: .8 }
+.skip { position: fixed; top: -100px; left: 12px; z-index: 100; background: #222; padding: 12px }
+.skip:focus { top: 8px }

@@ -18,11 +18,11 @@ a { color: inherit; text-decoration: none; display: inline-flex; gap: 9px; align
 .highlights a + a { border-top: 1px solid #414141 }
 .highlights span, .meters span { font: 12px Plex, monospace; color: #bbb }
 .motion { position: absolute; right: 14px; top: 12px; z-index: 1; color: #bbb }
-@keyframes drift { from { translate: 0 -7px } to { translate: 3px 7px } }
+@keyframes drift { from { translate: 0 calc(-7px * var(--float)) } to { translate: calc(3px * var(--float)) calc(7px * var(--float)) } }
 @media (prefers-reduced-motion: no-preference) {
-  .art svg { animation: drift 9s ease-in-out infinite alternate }
-  .art svg:nth-child(even) { animation-duration: 12s; animation-delay: -9s }
-  .art svg:nth-child(3n) { animation-duration: 7s; animation-delay: -5s }
+  .art svg { animation: drift calc(9s / var(--speed)) ease-in-out infinite alternate }
+  .art svg:nth-child(even) { animation-duration: calc(12s / var(--speed)); animation-delay: -9s }
+  .art svg:nth-child(3n) { animation-duration: calc(7s / var(--speed)); animation-delay: -5s }
   .paused .art svg { animation-play-state: paused }
 }
 @media (prefers-reduced-motion: reduce) { .motion { display: none } }
@@ -73,3 +73,80 @@ progress::-webkit-progress-value { background: #d6cfe0 }
   .highlights .card { padding: 14px }
 }
 .content .copyright { margin-top: 36px; font-size: 12px; color: var(--muted) }
+.proficiency h3 { margin: 24px 0 12px; color: #cfc4dc; font: 500 16px Plex, monospace }
+.project-links { display: flex; flex-direction: column; align-items: flex-start }
+.project-links a, .contacts a { max-width: 100%; overflow-wrap: anywhere }
+
+.page :is(.content,.summary,.tags,.typing), footer { font-family: Plex, monospace }
+.page :is(.summary,.content,.typing,.stats) { overflow-wrap: anywhere }
+.content :is(h2,h3) { font-family: var(--display,Syne), sans-serif; font-weight: 700; line-height: 1.3 }
+.content .copyright span { display: inline-block; margin-left: 16px }
+.content small:is(.Lavender,.Mint,.Sky,.Sand) { text-transform: none; font-size: 14px }
+.page .Lavender, .palette .Lavender { color: #cfbfdf }
+.page .Mint, .palette .Mint { color: #8edbc3 }
+.page .Sky, .palette .Sky { color: #93caf3 }
+.page .Sand, .palette .Sand { color: #e4c491 }
+.typing { display: grid; margin-top: 8px; font-size: 15px; line-height: 1.5 }
+.typing span { grid-area: 1/1; visibility: hidden }
+.typing span:nth-last-child(2), .typing .reader { visibility: visible }
+.typing .reader { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden }
+.typing span:nth-last-child(2)::after { content: '▏'; position: absolute }
+.welcome .highlights { margin-top: 28px; grid-template-columns: 100% }
+.sample + .highlights { margin-top: 10px }
+.highlights .stats { display: flex; padding: 0 }
+.stats div { flex: 1; display: flex; flex-direction: column-reverse; justify-content: center; text-align: center; padding: 18px 6px; min-width: 0 }
+.stats div + div { border-left: 1px solid #414141 }
+.stats dd { margin: 0; font: 800 clamp(18px,2vw,26px) var(--display,Syne), sans-serif }
+.stats dt { margin-top: 7px; font: 12px Plex, monospace; color: #c7c1ce; text-transform: uppercase; letter-spacing: .06em }
+@media(max-width:480px) {
+  .stats dt { font-size: 10px; letter-spacing: 0 }
+  .highlights .stats { flex-wrap: wrap }
+  .stats div { flex-basis: 96px }
+}
+.sidebar { display: flex; flex-direction: column; min-height: 100% }
+.sidebar > * { flex-shrink: 0 }
+.meters .track { display: block; float: none; margin-top: 10px; background: #414141 }
+.track progress { margin: 0; transform-origin: left }
+@media(prefers-reduced-motion:no-preference) {
+  .track progress { animation: meter-in 850ms ease-out }
+}
+@keyframes meter-in { from { transform: scaleX(0) } }
+.bio :is(.photo,.portrait) {
+  align-self: start; width: 100%; aspect-ratio: 1; object-fit: cover;
+  border: 2px solid #e7e4df; border-radius: 5px; padding: 4px;
+}
+.content .focus-area { margin: 0 0 20px 16px }
+.content .focus-area h3 { font-size: 17px; color: #d6c9e4 }
+.content .focus-area p { margin: 6px 0 }
+@media(max-width:767px) {
+  .bio :is(.photo,.portrait) { grid-row: 1; justify-self: center; width: min(210px,100%) }
+  .bio { gap: 24px }
+}
+
+.sidebar-grid {
+  flex: 1;
+  max-height: 46dvh;
+  margin: auto -7px 0;
+  pointer-events: none;
+  background:
+    linear-gradient(#eeeae4 1px, transparent 1px),
+    linear-gradient(90deg, #eeeae4 1px, transparent 1px);
+  background-size: 26px 26px;
+  background-position: center bottom;
+  opacity: .052;
+  mask-image: linear-gradient(to top, black, transparent 95%);
+}
+.collapsed aside .sidebar-grid { display: none }
+
+@media (hover: hover) and (pointer: fine) {
+  :is(.intro, main[aria-label="Skills"]) .tags li:hover {
+    color: #cfbfdf;
+    border-color: #cfbfdf;
+    background: rgb(207 191 223 / 10%);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :is(.intro, main[aria-label="Skills"]) .tags li {
+      transition: color 150ms, border-color 150ms, background-color 150ms;
+    }
+  }
+}

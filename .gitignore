@@ -20,3 +20,8 @@ backups/
 .vscode/
 .idea/
 .DS_Store
+*.aman
+
+# Local review packages and generated login files
+/docs/review/phase-6/
+PRIVATE-login.txt

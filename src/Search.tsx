@@ -43,7 +43,7 @@ export function Search({ select }: { select: (section: Section, slug?: string) =
       }} />
     <div id="matches" role="listbox" aria-label="Search results" hidden={!expanded}>
       {matches.map((item, i) =>
-        <div role="option" id={'match-' + i} aria-selected={index === i} key={item.section + item.label}
+        <div role="option" id={'match-' + i} aria-selected={index === i} key={item.section + item.label + i}
           onMouseDown={e => e.preventDefault()} onClick={() => choose(item)}
           onMouseMove={() => setIndex(i)} ref={node => {
             if (expanded && index === i) node?.scrollIntoView({ block: 'nearest' })
